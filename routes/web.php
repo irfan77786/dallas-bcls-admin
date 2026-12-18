@@ -12,6 +12,8 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\QRController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RateVehicleController;
+use App\Http\Controllers\RateCityGroupController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\BookingController;
@@ -20,6 +22,7 @@ use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\StripeWebhookController;
+use App\Models\Vehicle;
 use Illuminate\Support\Facades\Artisan; 
 
 /*
@@ -141,6 +144,28 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::get('/dispatches', [DispatchController::class, 'index'])->name('dispatches.index');
     Route::patch('/dispatches/{booking}', [DispatchController::class, 'update'])->name('dispatches.update');
+
+    // Fares
+    Route::get('/fares', function () {
+        $vehicles = Vehicle::orderBy('vehicle_name')->get();
+        return view('pages.fares.index', compact('vehicles'));
+    })->name('fares');
+    Route::get('/city-fares', function () {
+        $vehicles = Vehicle::orderBy('vehicle_name')->get();
+        return view('pages.fares.city', compact('vehicles'));
+    })->name('city_fares');
+
+    // Rate Vehicles CRUD (JSON APIs)
+    Route::get('/rate-vehicles/vehicle/{vehicle_id}', [RateVehicleController::class, 'showByVehicle'])->name('rate_vehicles.by_vehicle');
+    Route::post('/rate-vehicles', [RateVehicleController::class, 'store'])->name('rate_vehicles.store');
+    Route::put('/rate-vehicles/{id}', [RateVehicleController::class, 'update'])->name('rate_vehicles.update');
+    Route::delete('/rate-vehicles/{id}', [RateVehicleController::class, 'destroy'])->name('rate_vehicles.destroy');
+
+    Route::get('/rate-city-groups', [RateCityGroupController::class, 'index'])->name('rate_city_groups.index');
+    Route::get('/rate-city-groups/{id}', [RateCityGroupController::class, 'show'])->name('rate_city_groups.show');
+    Route::post('/rate-city-groups', [RateCityGroupController::class, 'store'])->name('rate_city_groups.store');
+    Route::put('/rate-city-groups/{id}', [RateCityGroupController::class, 'update'])->name('rate_city_groups.update');
+    Route::delete('/rate-city-groups/{id}', [RateCityGroupController::class, 'destroy'])->name('rate_city_groups.destroy');
 
     // // User Management (only accessible to those with 'manage_user' permission)
     // Route::group(['middleware' => 'can:manage_user'], function () {

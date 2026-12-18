@@ -35,4 +35,12 @@
         <i class="ik ik-truck"></i>
         <span>{{ __('Manage Vehicles') }}</span>
     </a>
+    <a href="{{ route('fares') }}" class="header-nav-item {{ $segment1 === 'fares' ? 'active' : '' }}">
+        <i class="ik ik-dollar-sign"></i>
+        <span>{{ __('Fares') }}</span>
+    </a>
+    <a href="{{ route('city_fares') }}" class="header-nav-item {{ $segment1 === 'city-fares' ? 'active' : '' }}">
+        <i class="ik ik-map-pin"></i>
+        <span>{{ __('City Fares') }}</span>
+    </a>
 </nav>
